@@ -360,10 +360,10 @@ const AddNewCustomer = ({visible, onClose, onCustomerAdded}) => {
                   </Text>
                   <TouchableOpacity
                     style={styles.DropdownBox}
-                    onPress={() => {
-                      setShowSalesmanDropdown(prev => !prev);
-                      setShowVatDropdown(false);
-                    }}
+                    // onPress={() => {
+                    //   setShowSalesmanDropdown(prev => !prev);
+                    //   setShowVatDropdown(false);
+                    // }}
                     activeOpacity={0.8}>
                     <Text
                       style={[
@@ -372,16 +372,16 @@ const AddNewCustomer = ({visible, onClose, onCustomerAdded}) => {
                       ]}>
                       {selectedSalesmanLabel || 'Select salesman'}
                     </Text>
-                    <Icon
+                    {/* <Icon
                       name={
                         showSalesmanDropdown ? 'expand-less' : 'expand-more'
                       }
                       size={22}
                       color="#555"
-                    />
+                    /> */}
                   </TouchableOpacity>
 
-                  {showSalesmanDropdown && (
+                  {/* {showSalesmanDropdown && (
                     <View style={styles.DropdownList}>
                       {salesmanList.length === 0 ? (
                         <View style={styles.DropdownItem}>
@@ -422,7 +422,7 @@ const AddNewCustomer = ({visible, onClose, onCustomerAdded}) => {
                         })
                       )}
                     </View>
-                  )}
+                  )} */}
                 </View>
 
                 {/* ── Phone ── */}

@@ -3510,7 +3510,7 @@ const HomeNew = () => {
                       marginRight: 6,
                       fontFamily: 'Lexend-Regular',
                     }}>
-                    version 6.11.0
+                    version 6.14.0_ol_inv_format
                   </Text>
                 </View>
               </View>

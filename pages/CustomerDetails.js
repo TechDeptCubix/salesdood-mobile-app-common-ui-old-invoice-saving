@@ -28,10 +28,6 @@ const CustomerDetails = () => {
 
   const navigation = useNavigation();
 
-  // const searchUrl = 'https://cubixweberp.com:203/api/Search_Customer/Cust/'
-
-  const searchUrl =
-    'https://cubixweberp.com:208/api/Search_Customer/automax/Cust/';
 
   const [searchItem, setSearchItem] = useState('');
 
@@ -97,6 +93,7 @@ const CustomerDetails = () => {
 
     const useraccess = await AsyncStorage.getItem('useraccess');
     if (useraccess) {
+      console.log("useraccess from local storage ", useraccess)
       setUserAccess(useraccess);
     }
   };
@@ -274,7 +271,7 @@ const CustomerDetails = () => {
                 placeholderTextColor="#999"
               />
             </View>
-            {cmpcode?.trim().toUpperCase() === 'ICUP' && (
+            {cmpcode?.trim().toUpperCase() === 'ICELAB' && (
               <TouchableOpacity
                 style={styles.AddButton}
                 onPress={() => setShowAddCustomerModal(true)}>

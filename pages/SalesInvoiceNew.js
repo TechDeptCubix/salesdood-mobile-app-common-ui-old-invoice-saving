@@ -29,6 +29,11 @@ import {da} from 'date-fns/locale';
 import {Checkbox} from 'react-native-paper';
 
 const SalesInvoiceNew = ({route}) => {
+
+  const [userAccess, setUserAccess] = useState('');
+
+  const [salesName, setSalseName] = useState('');
+
   const [vanFromLocalStorage, setVanFromLocalStorage] = useState(null);
 
   const [unitPriceToShowUser, setUnitPriceToShowUser] = useState('');
@@ -260,6 +265,12 @@ const SalesInvoiceNew = ({route}) => {
 
     const appUrl = await AsyncStorage.getItem('appUrl');
 
+    const salesmanName = await AsyncStorage.getItem('salesman_name');
+
+    if (salesmanName) {
+      setSalseName(salesmanName);
+    }
+
     const van = await AsyncStorage.getItem('VAN');
 
     setVanFromLocalStorage(van);
@@ -305,6 +316,14 @@ const SalesInvoiceNew = ({route}) => {
     } else {
       setDeptNo('----');
     }
+
+
+    const useraccess = await AsyncStorage.getItem('useraccess');
+    if (useraccess) {
+      console.log("useraccess from local storage ", useraccess)
+      setUserAccess(useraccess);
+    }
+
   };
 
   useEffect(() => {
@@ -380,8 +399,32 @@ const SalesInvoiceNew = ({route}) => {
           // Limit the data to the first 25 items
           const limitedData = data.slice(0, 25);
 
-          // Set the limited data to the state
+          // Set the limited data to the state 
+          // setCustomerData(limitedData); // commented on sep 14 2026 for because show only their customer ie filteredArrayBasedOnSalesman
+
+
+         // taken from customer details 
+
+         if (userAccess && userAccess.includes('-NE')) {
+          let filteredArrayBasedOnSalesman = limitedData.filter(item => {
+            return (
+              item.sale_man?.trim().toUpperCase() ===
+              salesName.trim().toUpperCase()
+            );
+          });
+
+          console.log(
+            'filteredArrayBasedOnSalesman>>',
+            filteredArrayBasedOnSalesman, userAccess,
+            salesName.trim().toUpperCase(),
+          );
+
+          setCustomerData(filteredArrayBasedOnSalesman);
+        } else {
           setCustomerData(limitedData);
+        }
+
+         // ending of taken from customer details 
         });
       setShowActivity(false);
     } catch (error) {
